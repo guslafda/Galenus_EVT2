@@ -1,0 +1,181 @@
+/* ************************* */
+
+/* EVT 2.0 CUSTOM STYLESHEET */
+
+/* ***************************************************************** */
+
+/*                                                                   */
+
+/* Add here your CSS to customize the style of the elements          */
+
+/* If you'll not see any changes, try adding !important to the rule  */
+
+/*                                                                   */
+
+/* For generic TEI elements, use the tagName as class                */
+
+/* e.g. <del/> => .del{ # your style goes here # }                   */
+
+/*                                                                   */
+
+/* ***************************************************************** */
+.term {
+	background-color: coral;
+}
+
+.figDesc {
+	display: block;
+	border-left: 5px solid #b30000;
+	background-color: #ffe6e6;
+	padding: 5px 5px 5px 8px;
+	margin-bottom: 3%;
+	text-align: justify;
+	font-size: 95%;
+	font-style: italic;
+}
+
+span.analogue span.analogue__text span.quote {
+	font-style: italic;
+}
+
+span.quote sup.iconbis-evt_quote-left,
+span.quote sup.iconbis-evt_quote-right {
+	display: none;
+}
+
+/* Galenus: highlight variant readings in Collation. */
+#main-container:has(> #compareWits_box) .reading > .reading__text {
+    background-color: #fae7ad !important;
+    color: #281900 !important;
+    border-radius: 0.15em;
+}
+
+#main-container:has(> #compareWits_box) .reading:is(:hover, .over, .selected) > .reading__text {
+    background-color: #ffc96c !important;
+    color: #281900 !important;
+}
+
+/* Galenus: show only the manuscript witnesses in Collation. */
+#main-container:has(> #compareWits_box) > #mainText {
+    display: none;
+}
+
+#main-container > #compareWits_box {
+    width: 100%;
+}
+
+/* Hide the alignment document and its synthetic pages in transcription views. */
+.galenus-transcription-view .option[data-value="doc_1"],
+.galenus-transcription-view .option[data-value="E-1"],
+.galenus-transcription-view .option[data-value="V-1"] {
+    display: none !important;
+}
+
+/* The reading text uses the single alignment document and its apparatus. */
+.galenus-reading-text #mainText > .box > .box-menu[data-position="top"] evt-select[data-type="document"],
+.galenus-reading-text #mainText > .box > .box-menu[data-position="top"] evt-select[data-type="div"],
+.galenus-reading-text #mainText > .box > .box-menu[data-position="top"] evt-select[data-type="edition"] {
+    display: none;
+}
+
+.critical-apparatus-entry evt-witness-ref .wit .galenus-witness-name,
+.galenus-reading-text evt-witness-ref .wit .galenus-witness-siglum,
+.galenus-reading-text .critical-apparatus-entry .critical-apparatus-entry_main-content .app_reading_list .witGrp_name {
+    display: none;
+}
+
+.galenus-reading-text evt-witness-ref .wit .galenus-witness-siglum:only-child,
+.galenus-reading-text evt-witness-ref .wit .galenus-witness-name {
+    display: inline;
+}
+
+.galenus-reading-text .critical-apparatus-entry_main-content .app_lemma::after {
+    content: none;
+}
+
+/* Every empty lemma in this alignment is explicitly attributed to #E. */
+.galenus-reading-text .critical-apparatus-entry_main-content .app_lemma:has(.app_lemma_content:empty)::after {
+    content: "om. Einsiedeln";
+    font-style: italic;
+}
+
+.galenus-reading-text .critical-apparatus-entry_main-content .witnesses {
+    margin-inline-start: .4em;
+}
+
+galenus-witness-apparatus {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    height: 100%;
+    padding: .5rem;
+    color: #eee8dc;
+    background: #171b1d;
+}
+
+.galenus-witness-pane {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border: 1px solid #6b655a;
+}
+
+.galenus-witness-pane > header {
+    position: static;
+    flex: none;
+    padding: .5rem .75rem;
+    color: inherit;
+    background: #26363e;
+}
+
+.galenus-witness-scroll {
+    overflow: auto;
+    padding: 1rem;
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+.galenus-witness-locus,
+.galenus-variant-list button {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font: inherit;
+    padding: 0;
+    cursor: pointer;
+}
+
+.galenus-witness-locus sup,
+.galenus-variant-list button {
+    color: #ffc96c;
+}
+
+.galenus-witness-locus.selected,
+.galenus-variant-list li.selected {
+    background: #4a3f2a;
+}
+
+.galenus-variant-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.galenus-variant-list li {
+    display: flex;
+    gap: .75rem;
+    align-items: start;
+    border-bottom: 1px solid #6b655a;
+    padding: .5rem;
+}
+
+.galenus-variant-list dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: .75rem;
+    margin: 0;
+}
+
+.galenus-variant-list dd {
+    margin: 0;
+}
