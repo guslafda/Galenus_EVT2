@@ -3,7 +3,7 @@
     "webSite": "",
     "logoUrl": "",
     
-    "dataUrl": "data/text/galenus_evt_with_transcriptions_no_punct.xml",
+    "dataUrl": "data/text/galenus_evt_with_transcriptions.xml",
     "sourcesUrl": "data/text/sources.xml",
     "analoguesUrl": "data/text/analogues.xml",
     "sourcesTextsUrl": "data/text/sources/",
